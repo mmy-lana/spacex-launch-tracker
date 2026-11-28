@@ -1,33 +1,137 @@
 @import "tailwindcss";
 
+/*
+ * Flight-console palette (closed).
+ *
+ * `--color-*: initial` deletes Tailwind's stock palettes, so no component can
+ * reach for `slate`, `cyan`, `emerald` or any other default hue: every colour
+ * in the product is one of the five families declared below, and every
+ * text/background pair used in the UI was measured against WCAG 2.2 AA
+ * (see README "Design system" for the measured table).
+ *
+ *   graphite  neutral ramp — console surfaces and all body/label text
+ *   plume     ignition accent — interactive elements, live indicators, focus
+ *   dusk      scheduled-but-not-yet-live status (upcoming)
+ *   go        completed successfully
+ *   abort     failed or destructive
+ *
+ * The dark theme is intentional: a launch console is read in a dark room, and
+ * a light theme would fight the mission photography the detail view embeds.
+ */
+@theme {
+  --color-*: initial;
+
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-inherit: inherit;
+
+  /* graphite — cool neutral with a blue cast, darker than any stock ramp */
+  --color-graphite-50: #f2f5f9;
+  --color-graphite-100: #e3e9f1;
+  --color-graphite-200: #c6d2e0;
+  --color-graphite-300: #9fadc1;
+  --color-graphite-400: #7f8da3;
+  --color-graphite-500: #66738a;
+  --color-graphite-600: #525d70;
+  --color-graphite-700: #3d465a;
+  --color-graphite-800: #2a3242;
+  --color-graphite-900: #1a2130;
+  --color-graphite-950: #0a0e15;
+
+  /* plume — copper ignition accent */
+  --color-plume-50: #fdf4e7;
+  --color-plume-100: #fbe6c7;
+  --color-plume-200: #f6cd94;
+  --color-plume-300: #f0b264;
+  --color-plume-400: #e89a3f;
+  --color-plume-500: #d97f1d;
+  --color-plume-600: #b8621a;
+  --color-plume-700: #944a17;
+  --color-plume-800: #743a15;
+  --color-plume-900: #5b2f13;
+  --color-plume-950: #34190a;
+
+  /* dusk — scheduled / not yet live */
+  --color-dusk-50: #f4f2fb;
+  --color-dusk-100: #e6e1f5;
+  --color-dusk-200: #cdc4ea;
+  --color-dusk-300: #b0a3dc;
+  --color-dusk-400: #9285c6;
+  --color-dusk-500: #776bad;
+  --color-dusk-600: #5e548c;
+  --color-dusk-700: #4a4271;
+  --color-dusk-800: #393357;
+  --color-dusk-900: #2a2540;
+  --color-dusk-950: #171526;
+
+  /* go — completed */
+  --color-go-50: #e9f7f4;
+  --color-go-100: #ccebe6;
+  --color-go-200: #9cd8d0;
+  --color-go-300: #6cbdb4;
+  --color-go-400: #45a49b;
+  --color-go-500: #2d8781;
+  --color-go-600: #236c68;
+  --color-go-700: #1d5653;
+  --color-go-800: #1a4442;
+  --color-go-900: #163635;
+  --color-go-950: #0c2222;
+
+  /* abort — failed / destructive */
+  --color-abort-50: #fdeceb;
+  --color-abort-100: #fad3d0;
+  --color-abort-200: #f5a8a2;
+  --color-abort-300: #ee7d73;
+  --color-abort-400: #e35549;
+  --color-abort-500: #c93b30;
+  --color-abort-600: #a72c25;
+  --color-abort-700: #87231f;
+  --color-abort-800: #6b1d1a;
+  --color-abort-900: #521714;
+  --color-abort-950: #2c0b09;
+}
+
 @layer base {
-  :root {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
+  /*
+   * UI-003 root cause: the old rule hid real horizontal overflow with
+   * `overflow-x: hidden`, which also clips focus rings and sticky headers. The
+   * layout now fits at 320 px (verified by the probe) and `clip` is only a
+   * safety net for sub-pixel rounding, not a cover-up.
+   */
+  body {
+    background-color: var(--color-graphite-950);
+    color: var(--color-graphite-100);
+    font-feature-settings: "rlig" 1, "calt" 1;
+    overflow-x: clip;
   }
 
-  body {
-    background-color: #020617;
-    color: #f8fafc;
-    font-feature-settings: "rlig" 1, "calt" 1;
-    overflow-x: hidden;
+  :focus-visible {
+    outline: 2px solid var(--color-plume-400);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-plume-300);
+    color: var(--color-graphite-950);
   }
 }
 
-/* Custom Deep Space Scrollbar */
+/* Console scrollbar in the neutral ramp (not the browser default). */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #020617;
+  background: var(--color-graphite-950);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: var(--color-graphite-800);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: var(--color-graphite-700);
 }

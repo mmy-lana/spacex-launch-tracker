@@ -1,0 +1,26 @@
+SpaceX Launch Tracker — Notices and Trademark Disclaimer
+========================================================
+
+Copyright (c) 2026 Muhammad Maulana Yusuf.
+Source code licensed under the MIT License — see the LICENSE file.
+
+This is an unofficial, personal project. It is NOT affiliated with, endorsed
+by, or sponsored by Space Exploration Technologies Corp. ("SpaceX").
+
+"SpaceX", "Falcon", "Falcon Heavy", "Starship" and related names, logos and
+marks are trademarks of Space Exploration Technologies Corp. The MIT license
+for this source code does not grant any rights to those names or marks, and
+nothing in this project implies any endorsement by SpaceX.
+
+Data and imagery
+----------------
+Launch, vehicle and mission data is retrieved at runtime from the public
+SpaceX REST API (v4 — https://github.com/r-spacex/SpaceX-API). Mission imagery
+(e.g. mission patches, launch photos) is hot-linked from URLs provided by that
+API and is not vendored in this repository; all such content remains the
+property of its respective owners.
+
+Third-party dependencies
+------------------------
+All direct dependencies are permissively licensed (MIT / ISC / Apache-2.0).
+See the individual package metadata (e.g. `npm ls --all`) for details.

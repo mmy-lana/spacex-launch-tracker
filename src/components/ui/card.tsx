@@ -6,7 +6,7 @@ export const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDi
     <div
       ref={ref}
       className={cn(
-        'rounded-xl border border-slate-800/80 bg-slate-950/80 backdrop-blur-xl text-slate-100 shadow-2xl transition-all duration-300 hover:border-slate-700/80',
+        'rounded-xl border border-graphite-800/80 bg-graphite-950/80 backdrop-blur-xl text-graphite-50 shadow-2xl transition-all duration-300 hover:border-graphite-700/80',
         className
       )}
       {...props}
@@ -19,16 +19,23 @@ export const CardHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<
   ({ className, ...props }, ref) => (
     <div
       ref={ref}
-      className={cn('flex flex-col space-y-1.5 p-6 border-b border-slate-900/60', className)}
+      className={cn('flex flex-col space-y-1.5 p-6 border-b border-graphite-900/60', className)}
       {...props}
     />
   )
 );
 CardHeader.displayName = 'CardHeader';
 
-export const CardTitle = React.forwardRef<HTMLHeadingElement, React.HTMLAttributes<HTMLHeadingElement>>(
-  ({ className, ...props }, ref) => (
-    <h3
+export interface CardTitleProps extends React.HTMLAttributes<HTMLHeadingElement> {
+  // The heading level is configurable so pages can keep a valid heading order
+  // (e.g. h1 → h2 on the flight-detail route) without bypassing this shared
+  // primitive. Default stays `h3`, correct under section `h2`s.
+  as?: 'h2' | 'h3' | 'h4';
+}
+
+export const CardTitle = React.forwardRef<HTMLHeadingElement, CardTitleProps>(
+  ({ className, as: Heading = 'h3', ...props }, ref) => (
+    <Heading
       ref={ref}
       className={cn('text-xl font-semibold tracking-tight text-white font-sans', className)}
       {...props}
@@ -43,7 +50,7 @@ export const CardDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <p
     ref={ref}
-    className={cn('text-sm text-slate-400 font-normal leading-relaxed', className)}
+    className={cn('text-sm text-graphite-300 font-normal leading-relaxed', className)}
     {...props}
   />
 ));
@@ -51,7 +58,7 @@ CardDescription.displayName = 'CardDescription';
 
 export const CardContent = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
-    <div ref={ref} className={cn('p-6 pt-4 text-slate-300', className)} {...props} />
+    <div ref={ref} className={cn('p-6 pt-4 text-graphite-200', className)} {...props} />
   )
 );
 CardContent.displayName = 'CardContent';
@@ -60,7 +67,7 @@ export const CardFooter = React.forwardRef<HTMLDivElement, React.HTMLAttributes<
   ({ className, ...props }, ref) => (
     <div
       ref={ref}
-      className={cn('flex items-center p-6 pt-0 border-t border-slate-900/40 mt-4', className)}
+      className={cn('flex items-center p-6 pt-0 border-t border-graphite-900/40 mt-4', className)}
       {...props}
     />
   )

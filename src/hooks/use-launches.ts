@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from 'react';
 import { Launch } from '@/types/launch';
+import { getLaunchDisplayStatus } from '@/lib/launch-status';
 
 export type FilterStatus = 'all' | 'upcoming' | 'success' | 'failed';
 export type SortOrder = 'newest' | 'oldest';
@@ -25,14 +26,18 @@ export function useLaunches({ initialLaunches }: UseLaunchesProps) {
         const matchesDetails = launch.details?.toLowerCase().includes(query) ?? false;
         const matchesSearch = !query || matchesName || matchesFlightNumber || matchesDetails;
 
-        // Status filter
+        // Status filter (BUG-002: derived from date_utc vs now, never the
+        // stale upstream `upcoming` flag alone).
         let matchesStatus = true;
-        if (statusFilter === 'upcoming') {
-          matchesStatus = launch.upcoming === true;
-        } else if (statusFilter === 'success') {
-          matchesStatus = launch.upcoming === false && launch.success === true;
-        } else if (statusFilter === 'failed') {
-          matchesStatus = launch.upcoming === false && launch.success === false;
+        if (statusFilter !== 'all') {
+          const status = getLaunchDisplayStatus(launch);
+          if (statusFilter === 'upcoming') {
+            matchesStatus = status === 'upcoming';
+          } else if (statusFilter === 'success') {
+            matchesStatus = status === 'success';
+          } else if (statusFilter === 'failed') {
+            matchesStatus = status === 'failure';
+          }
         }
 
         return matchesSearch && matchesStatus;

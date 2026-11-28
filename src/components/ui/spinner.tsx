@@ -14,9 +14,9 @@ const sizeClasses: Record<NonNullable<SpinnerProps['size']>, string> = {
 };
 
 const variantClasses: Record<NonNullable<SpinnerProps['variant']>, string> = {
-  white: 'border-slate-800 border-t-white',
-  subtle: 'border-slate-900 border-t-slate-400',
-  accent: 'border-slate-800 border-t-cyan-400',
+  white: 'border-graphite-800 border-t-white',
+  subtle: 'border-graphite-900 border-t-graphite-300',
+  accent: 'border-graphite-800 border-t-plume-400',
 };
 
 /**

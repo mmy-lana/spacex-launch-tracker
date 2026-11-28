@@ -8,6 +8,8 @@ export interface CountdownResult {
   minutes: number;
   seconds: number;
   isCompleted: boolean;
+  /** No usable target date (missing or unparseable) — the grid must not fake a T-minus. */
+  isTbd: boolean;
   isLive: boolean;
   formattedTime: string;
 }
@@ -17,21 +19,50 @@ export interface CountdownResult {
  */
 export function useCountdown(targetDateIso?: string | null): CountdownResult {
   const calculateTimeRemaining = useCallback(() => {
-    if (!targetDateIso) {
-      return { days: 0, hours: 0, minutes: 0, seconds: 0, isCompleted: true, isLive: false };
+    const targetTime = targetDateIso ? new Date(targetDateIso).getTime() : NaN;
+
+    // UI-002: no target (or an unparseable one) is "TBD" — never a zeroed
+    // T-minus grid pretending to count down to something.
+    if (Number.isNaN(targetTime)) {
+      return {
+        days: 0,
+        hours: 0,
+        minutes: 0,
+        seconds: 0,
+        isCompleted: false,
+        isTbd: true,
+        isLive: false,
+      };
     }
 
-    const targetTime = new Date(targetDateIso).getTime();
     const now = new Date().getTime();
     const diff = targetTime - now;
 
     // Active launch window (within 2 hours after launch)
     if (diff <= 0 && diff >= -7200000) {
-      return { days: 0, hours: 0, minutes: 0, seconds: 0, isCompleted: false, isLive: true };
+      return {
+        days: 0,
+        hours: 0,
+        minutes: 0,
+        seconds: 0,
+        isCompleted: false,
+        isTbd: false,
+        isLive: true,
+      };
     }
 
+    // UI-002: a target more than 2 h in the past is OVER — the UI must render
+    // a completed state instead of a zeroed "T-MINUS COUNTDOWN" grid.
     if (diff < -7200000) {
-      return { days: 0, hours: 0, minutes: 0, seconds: 0, isCompleted: true, isLive: false };
+      return {
+        days: 0,
+        hours: 0,
+        minutes: 0,
+        seconds: 0,
+        isCompleted: true,
+        isTbd: false,
+        isLive: false,
+      };
     }
 
     const days = Math.floor(diff / (1000 * 60 * 60 * 24));
@@ -39,7 +70,15 @@ export function useCountdown(targetDateIso?: string | null): CountdownResult {
     const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
     const seconds = Math.floor((diff % (1000 * 60)) / 1000);
 
-    return { days, hours, minutes, seconds, isCompleted: false, isLive: false };
+    return {
+      days,
+      hours,
+      minutes,
+      seconds,
+      isCompleted: false,
+      isTbd: false,
+      isLive: false,
+    };
   }, [targetDateIso]);
 
   // Initialize with static default state to ensure SSR and initial client hydration match
@@ -49,6 +88,7 @@ export function useCountdown(targetDateIso?: string | null): CountdownResult {
     minutes: 0,
     seconds: 0,
     isCompleted: false,
+    isTbd: false,
     isLive: false,
   });
 
@@ -68,7 +108,13 @@ export function useCountdown(targetDateIso?: string | null): CountdownResult {
     };
   }, [calculateTimeRemaining]);
 
-  const formattedTime = `T-${time.days}d ${time.hours}h ${time.minutes}m ${time.seconds}s`;
+  // UI-002: the string tells the truth about the state — a "T-0d 0h 0m 0s"
+  // countdown never masquerades as active for an expired or absent target.
+  const formattedTime = time.isTbd
+    ? 'TBD'
+    : time.isCompleted
+      ? 'MISSION COMPLETE'
+      : `T-${time.days}d ${time.hours}h ${time.minutes}m ${time.seconds}s`;
 
   return { ...time, formattedTime };
 }
