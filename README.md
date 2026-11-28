@@ -1,12 +1,12 @@
-# 🚀 SpaceX Launch Tracker
+# SpaceX Launch Tracker
 
 A launch-schedule and countdown dashboard for SpaceX missions, built with **Next.js 16 (App Router)**, **TypeScript**, and **Tailwind CSS v4**.
 
-🌐 **Live demo:** [spacex-launch-tracker-mu.vercel.app](https://spacex-launch-tracker-mu.vercel.app)
+**Live demo:** [spacex-launch-tracker-mu.vercel.app](https://spacex-launch-tracker-mu.vercel.app)
 
 ---
 
-## 📌 What this project is
+## What this project is
 
 A browsable record of the published SpaceX launch schedule: the next scheduled flight with a live countdown, a searchable/sortable manifest of past and upcoming missions, and a detail route per flight with its mission notes, payload figure and the specifications of the vehicle that actually flew it.
 
@@ -14,7 +14,7 @@ A browsable record of the published SpaceX launch schedule: the next scheduled f
 
 ---
 
-## ⚠️ Data source and failure semantics
+## Data source and failure semantics
 
 - All launch and vehicle data comes from the public [SpaceX REST API (v4)](https://github.com/r-spacex/SpaceX-API), fetched server-side and revalidated hourly (ISR, `revalidate = 3600`). It is **not** a real-time feed.
 - The upstream is intermittent — HTTP 525 (Cloudflare) responses and outright hangs have both been observed. The app never fabricates data to paper over an outage:
@@ -26,7 +26,7 @@ A browsable record of the published SpaceX launch schedule: the next scheduled f
 
 ---
 
-## ✅ Verification
+## Verification
 
 Every number below was measured in this repository on Node 24.16.0. The gate is `npm run verify`.
 
@@ -35,7 +35,7 @@ Every number below was measured in this repository on Node 24.16.0. The gate is 
 | Lint | `npm run lint` | ESLint 9 + `eslint-config-next`, 0 problems |
 | Types | `tsc --noEmit` | 0 errors (strict) |
 | Unit tests | `npm test` | **12/12** passing (`node --test`, native TS type stripping, no bundler) |
-| Production build | `npm run build` | 8 routes: `/`, `/launches`, `/launches/[flightNumber]`, `/api/launches`, `/robots.txt`, `/sitemap.xml`, `/_not-found` |
+| Production build | `npm run build` | 8 routes: `/`, `/launches`, `/launches/[flightNumber]`, `/api/launches`, `/favicon.ico`, `/robots.txt`, `/sitemap.xml`, `/_not-found` |
 | UI regression | `npm run verify:ui` | **297/297** checks — 3 routes × 9 viewports (320→1920 px) + headers/SEO/outage/latency phases |
 | Flow regression | `npm run verify:flows` | **23/23** checks — search, filters, sort, navigation, skip link, countdown tick, mobile layout |
 | Dependency audit | `npm audit --omit=dev` | **0 vulnerabilities** in production dependencies |
@@ -64,7 +64,7 @@ The probes need a Chromium binary: set `CHROME_BIN` to one, or let them find a P
 
 ---
 
-## 🎨 Palette
+## Palette
 
 The theme is **closed**: `src/app/globals.css` starts with `--color-*: initial`, which deletes every stock Tailwind hue, then declares only the five families this app uses. There are no `slate`/`cyan`/`emerald`/`rose` tokens left in the source — a mistyped colour class fails loudly instead of quietly inheriting someone else's palette.
 
@@ -96,7 +96,7 @@ All motion respects `prefers-reduced-motion`, and `:focus-visible` is a single g
 
 ---
 
-## ✨ Features
+## Features
 
 - **Countdown to the next published launch**, with an honest state machine — `NEXT MISSION`, `LIVE LAUNCH IN PROGRESS` (inside the launch window), `MISSION COMPLETE`, `TBD` — instead of a zeroed grid when there is nothing to count down to.
 - **Flight manifest** with labelled search, a status filter group (`aria-pressed` buttons, All / Upcoming / Successful / Failed), chronological sort, and a polite live count of results.
@@ -106,13 +106,13 @@ All motion respects `prefers-reduced-motion`, and `:focus-visible` is a single g
 
 ---
 
-## 🛠️ Tech stack
+## Tech stack
 
 Next.js 16 (App Router, Turbopack) · React 19 · TypeScript 5 (strict) · Tailwind CSS v4 (`@theme`, no `tailwind.config`) · framer-motion · lucide-react · date-fns · clsx + tailwind-merge · Node's built-in test runner · Playwright + axe-core (dev only)
 
 ---
 
-## 🚀 Getting started
+## Getting started
 
 Requires **Node ≥ 20.9** (declared in `engines`) and npm.
 
@@ -134,12 +134,12 @@ Copy `.env.example` to `.env.local`.
 
 ---
 
-## 🏛️ Project structure
+## Project structure
 
 ```text
 src/
 ├── app/                  # routes: /, /launches, /launches/[flightNumber], /api/launches,
-│                         #         robots.ts, sitemap.ts, layout, error boundaries
+│                         #         robots.ts, sitemap.ts, layout
 ├── components/
 │   ├── ui/               # primitives: Button, Badge, Card, Spinner, CountdownTimer
 │   ├── common/           # Header, Navbar, Footer
@@ -158,14 +158,14 @@ tests/                    # node:test unit tests for the pure derivations
 
 ---
 
-## 🔧 Tooling notes
+## Tooling notes
 
 - `AGENTS.md` / `CLAUDE.md` carry a `nextjs-agent-rules` block that `next dev` regenerates automatically. Treat them as tooling artifacts: edits inside that block are rewritten on the next `dev` run (INFRA-001).
 - `npm audit` reports 7 moderate advisories in **dev-only** dependencies (the ESLint/bundler chain). Production dependencies are clean; the dev-only advisories are disclosed here rather than suppressed.
 
 ---
 
-## 📜 License and trademark disclaimer
+## License and trademark disclaimer
 
 - **Source code:** MIT — see [LICENSE](LICENSE) and [NOTICE](NOTICE).
 - This is an **unofficial, personal project**. It is not affiliated with, endorsed by, or sponsored by Space Exploration Technologies Corp. ("SpaceX").
